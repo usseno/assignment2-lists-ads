@@ -7,13 +7,13 @@ import java.util.Stack;
 
 public class BankSystem {
 
-    // Part 1: Logical data structures
+
     static LinkedList<BankAccount> accounts = new LinkedList<>();
     static Stack<String> transactionHistory = new Stack<>();
     static Queue<String> billQueue = new LinkedList<>();
     static Queue<AccountRequest> accountRequests = new LinkedList<>();
 
-    // Part 2: Physical data structure
+
     static BankAccount[] predefinedAccounts = new BankAccount[3];
 
     static Scanner scanner = new Scanner(System.in);
@@ -24,9 +24,7 @@ public class BankSystem {
         mainMenu();
     }
 
-    // =========================
-    // INITIALIZATION
-    // =========================
+
     public static void initializePredefinedAccounts() {
         predefinedAccounts[0] = new BankAccount("A001", "Ali", 150000);
         predefinedAccounts[1] = new BankAccount("A002", "Sara", 220000);
@@ -39,9 +37,9 @@ public class BankSystem {
         }
     }
 
-    // =========================
-    // MAIN MENU
-    // =========================
+
+    // main menu
+
     public static void mainMenu() {
         while (true) {
             System.out.println("\n========== MINI BANKING MENU ==========");
@@ -76,9 +74,7 @@ public class BankSystem {
         }
     }
 
-    // =========================
-    // BANK MENU
-    // =========================
+
     public static void bankMenu() {
         while (true) {
             System.out.println("\n------------- BANK MENU -------------");
@@ -139,9 +135,7 @@ public class BankSystem {
         }
     }
 
-    // =========================
-    // ATM MENU
-    // =========================
+
     public static void atmMenu() {
         while (true) {
             System.out.println("\n------------- ATM MENU -------------");
@@ -167,9 +161,7 @@ public class BankSystem {
         }
     }
 
-    // =========================
-    // ADMIN MENU
-    // =========================
+
     public static void adminMenu() {
         while (true) {
             System.out.println("\n------------- ADMIN MENU -------------");
@@ -203,9 +195,7 @@ public class BankSystem {
         }
     }
 
-    // =========================
-    // TASK 1: LINKEDLIST ACCOUNTS
-    // =========================
+
     public static void addNewAccount() {
         System.out.print("Enter account number: ");
         String accountNumber = scanner.next();
@@ -246,9 +236,8 @@ public class BankSystem {
         } else {
             System.out.println("Found account: " + account);
         }
-    }// =========================
-    // TASK 2: DEPOSIT / WITHDRAW
-    // =========================
+    }
+
     public static void depositMoney() {
         System.out.print("Enter username: ");
         String username = scanner.next();
@@ -303,9 +292,7 @@ public class BankSystem {
         System.out.println("New balance: " + account.getBalance());
     }
 
-    // =========================
-    // TASK 3: STACK - TRANSACTION HISTORY
-    // =========================
+
     public static void addManualTransaction() {
         scanner.nextLine();
         System.out.print("Enter transaction text: ");
@@ -346,9 +333,9 @@ public class BankSystem {
         }
     }
 
-    // =========================
-    // TASK 4: QUEUE - BILL PAYMENTS
-    // =========================
+
+    // task4
+
     public static void addBillPaymentRequest() {
         scanner.nextLine();
         System.out.print("Enter bill payment request: ");
@@ -388,9 +375,9 @@ public class BankSystem {
         }
     }
 
-    // =========================
-    // TASK 5: ACCOUNT OPENING QUEUE
-    // =========================
+
+    // task5
+
     public static void submitAccountOpeningRequest() {
         System.out.print("Enter requested account number: ");
         String accountNumber = scanner.next();
@@ -435,9 +422,9 @@ public class BankSystem {
         System.out.println("Processed and moved to LinkedList: " + newAccount);
     }
 
-    // =========================
-    // TASK 6: ARRAY (PHYSICAL STRUCTURE)
-    // =========================
+
+    // task6 part2
+
     public static void showPhysicalArrayAccounts() {
         System.out.println("\nPredefined accounts stored in array:");
         for (int i = 0; i < predefinedAccounts.length; i++) {
@@ -445,9 +432,18 @@ public class BankSystem {
         }
     }
 
-    // =========================
-    // HELPERS
-    // =========================
+
+
+
+
+
+
+
+
+
+
+
+
     public static BankAccount findAccountByUsername(String username) {
         for (BankAccount account : accounts) {
             if (account.getUsername().equalsIgnoreCase(username)) {
