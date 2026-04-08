@@ -3,13 +3,13 @@ package bank;
 import java.util.LinkedList;
 import java.util.Queue;
 import java.util.Scanner;
-import java.util.Stack;
+
 
 public class BankSystem {
 
 
     static LinkedList<BankAccount> accounts = new LinkedList<>();
-    static Stack<String> transactionHistory = new Stack<>();
+    static MyStack transactionHistory = new MyStack(100);
     static Queue<String> billQueue = new LinkedList<>();
     static Queue<AccountRequest> accountRequests = new LinkedList<>();
 
@@ -309,28 +309,23 @@ public class BankSystem {
         }
 
         String removed = transactionHistory.pop();
-        System.out.println("Undo -> " + removed + " removed");
+        if(removed!=null){
+            System.out.println("Undo -> " + removed + " removed");
+        }
+
     }
 
     public static void displayLastTransaction() {
-        if (transactionHistory.isEmpty()) {
-            System.out.println("No transactions in history.");
-            return;
-        }
+        String last = transactionHistory.peek();
 
-        System.out.println("Last transaction: " + transactionHistory.peek());
+        if (last != null) {
+            System.out.println("Last transaction: " + last);
+        }
     }
 
     public static void displayTransactionHistory() {
-        if (transactionHistory.isEmpty()) {
-            System.out.println("No transactions in history.");
-            return;
-        }
-
         System.out.println("Transaction History:");
-        for (String item : transactionHistory) {
-            System.out.println(item);
-        }
+        transactionHistory.display();
     }
 
 
